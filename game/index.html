@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chain Rush — a word-chain word game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>&#9978; CHAIN <span>RUSH</span></h1>
+    <p class="tag">Every word must start with the last letter of the word before it. Fast fingers, fast thinking.</p>
+  </header>
+
+  <!-- START SCREEN -->
+  <div class="card" id="startScreen">
+    <h2 style="margin-top:0">How to play</h2>
+    <ol class="rules">
+      <li><b>The twist:</b> you are given a starting word. Your next word must <b>start with its last letter</b> — then the next word starts with <i>that</i> word's last letter, and so on. One long chain, no breaks.</li>
+      <li><b>90 seconds</b> on the clock. Every 5th word in a row adds <b>+5 seconds</b> and levels you up.</li>
+      <li><b>Scoring:</b> longer words score more. Rare letters (J, Q, X, Z) earn bonuses. Unbroken streaks build a <b>combo multiplier</b>.</li>
+      <li>Words must be <b>3+ letters</b>, in the word list, and <b>not used before</b> in this round.</li>
+      <li>Stuck? <b>Hint</b> shows a valid word (costs 15 points). The required letter is always shown in gold.</li>
+    </ol>
+    <p class="rules">Example: <b>APPLE &rarr; ELEPHANT &rarr; TIGER &rarr; RAINBOW &rarr; WINDOW</b></p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
+      <button class="primary" id="startBtn" style="font-size:18px;padding:14px 28px">&#9654; Start &mdash; 90 seconds</button>
+    </div>
+    <p class="footer" id="bestLine">Best score: 0</p>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div class="card hidden" id="gameScreen">
+    <div class="stats">
+      <div class="stat"><b id="score">0</b><span>Score</span></div>
+      <div class="stat" id="timerStat"><b id="time">90</b><span>Seconds</span></div>
+      <div class="stat"><b id="combo">&times;1.0</b><span>Combo</span></div>
+      <div class="stat"><b id="level">1</b><span>Level &middot; <span id="count">0</span> words</span></div>
+    </div>
+
+    <div class="required">
+      <div style="font-size:13px;letter-spacing:.12em;font-weight:800">YOUR NEXT WORD MUST START WITH</div>
+      <div class="big" id="reqLetter">A</div>
+      <p id="reqHint">Type a word starting with this letter</p>
+    </div>
+
+    <div class="chain" id="chain"></div>
+
+    <div class="controls">
+      <input id="wordInput" type="text" placeholder="Type your word&hellip;" autocomplete="off" autocapitalize="characters" maxlength="15">
+      <button class="primary" id="submitBtn">Submit &#9166;</button>
+      <button class="ghost" id="hintBtn" title="Show a valid word (&minus;15 pts)">&#128161; Hint</button>
+    </div>
+    <div class="feedback" id="feedback">Good luck &mdash; the chain starts with the word below.</div>
+
+    <div class="keys" id="keys" aria-label="On-screen keyboard"></div>
+
+    <div style="text-align:center;margin-top:14px">
+      <button class="danger" id="quitBtn">End round</button>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div class="card hidden end" id="endScreen">
+    <h2>&#9201; Time's up!</h2>
+    <div class="score" id="finalScore">0</div>
+    <p id="finalStats"></p>
+    <p id="bestMsg"></p>
+    <div id="finalChain" class="chain" style="justify-content:center"></div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
+      <button class="primary" id="againBtn" style="font-size:17px;padding:13px 24px">&#8635; Play again</button>
+      <button class="ghost" id="menuBtn">Back to rules</button>
+    </div>
+  </div>
+
+  <p class="footer">Chain Rush &middot; works offline &middot; no sign-up, no network &middot; word list: 1,928 common English words</p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

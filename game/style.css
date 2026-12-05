@@ -1,0 +1,92 @@
+/* Chain Rush — last-letter word-chain game. Dark slate + gold, rounded, no external assets. */
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --card2: #273449;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --gold: #fbbf24;
+  --green: #34d399;
+  --red: #f87171;
+  --blue: #38bdf8;
+  --line: #334155;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(900px 500px at 20% 0%, #1e3a5f, transparent),
+    radial-gradient(700px 500px at 90% 10%, #3b2a6b, transparent),
+    var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 24px 14px;
+}
+.wrap { width: 100%; max-width: 760px; }
+header { text-align: center; margin-bottom: 14px; }
+h1 { margin: 0; font-size: 42px; letter-spacing: 0.5px; }
+h1 span { color: var(--gold); }
+.tag { color: var(--muted); margin: 6px 0 0; font-size: 15px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.stat { background: var(--card2); border-radius: 14px; padding: 10px; text-align: center; }
+.stat b { display: block; font-size: 24px; }
+.stat span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.timer-low b { color: var(--red); }
+.required {
+  text-align: center;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #111827;
+  margin-bottom: 14px;
+}
+.required .big { font-size: 64px; font-weight: 900; line-height: 1; }
+.required p { margin: 4px 0 0; font-weight: 700; }
+.chain { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 42px; margin-bottom: 14px; }
+.chip { background: #0f172a; border: 1px solid #475569; padding: 7px 11px; border-radius: 999px; font-weight: 700; }
+.chip:last-child { background: var(--gold); color: #111827; border-color: var(--gold); }
+.controls { display: flex; gap: 10px; }
+input {
+  flex: 1; min-width: 0; font-size: 20px; padding: 13px 14px;
+  border-radius: 12px; border: 2px solid #475569; background: #0f172a; color: var(--ink);
+  text-transform: uppercase;
+}
+input:focus { outline: none; border-color: var(--gold); }
+button { cursor: pointer; border: 0; border-radius: 12px; padding: 13px 16px; font-weight: 800; font-size: 15px; }
+.primary { background: var(--gold); color: #111827; }
+.ghost { background: var(--card2); color: var(--ink); }
+.danger { background: #7f1d1d; color: #fecaca; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.feedback { min-height: 28px; text-align: center; font-weight: 700; margin: 12px 0 4px; font-size: 16px; }
+.feedback.good { color: var(--green); }
+.feedback.bad { color: var(--red); }
+.feedback.info { color: var(--blue); }
+.keys { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+.keys button { padding: 9px 0; width: 36px; background: var(--card2); color: var(--ink); border-radius: 9px; }
+.keys button:hover { background: #475569; }
+.keys .wide { width: 76px; }
+.rules { font-size: 14px; line-height: 1.65; color: #cbd5e1; }
+.rules b { color: var(--ink); }
+.rules li { margin: 5px 0; }
+.hidden { display: none !important; }
+.end { text-align: center; }
+.end h2 { font-size: 32px; margin: 6px 0; }
+.end .score { font-size: 56px; color: var(--gold); font-weight: 900; }
+.footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 14px; }
+@media (max-width: 560px) {
+  h1 { font-size: 32px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .required .big { font-size: 52px; }
+  .controls { flex-wrap: wrap; }
+  input { flex-basis: 100%; }
+}
